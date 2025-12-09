@@ -1,131 +1,205 @@
-# 🚗 Pothole Detection API (YOLOv8)
+# 🛣️ Pothole Detection System (Mobile + Web + Map + Reports)
 
-A lightweight, mobile‑friendly pothole detection system built using **YOLOv8**, designed for integration with Android/iOS applications. This project provides a clean API server, modular scripts, and optimized model files suitable for real‑time pothole detection.
+An AI-powered real-time **Pothole Detection System** developed using **YOLO, FastAPI, React, and MongoDB**. The system detects potholes from a live camera feed, stores GPS coordinates, generates downloadable reports, and visualizes potholes on a map.
 
----
-
-## 🌟 Key Features
-
-* **YOLOv8‑based pothole detection** (custom‑trained model)
-* **REST API server** for mobile/IoT integration
-* **Upload image → Get detection result**
-* **Bounding boxes + confidence scores**
-* **Supports Android live camera input**
-* **GPS tagging support**
-* **ONNX model available for on‑device inference**
+This system works on:
+- ✅ Mobile (rear camera supported)
+- ✅ Web browser
+- ✅ Cloud deployment
 
 ---
 
-## 📁 Project Structure
+## 🚀 Key Features
 
-```
+✅ Real-time pothole detection using YOLO  
+✅ Mobile rear camera support  
+✅ Live bounding boxes on video frames  
+✅ GPS tracking with latitude & longitude  
+✅ Session-based drive tracking  
+✅ Start / End drive functionality  
+✅ Map visualization of detected potholes  
+✅ CSV report generation with timestamps  
+✅ MongoDB data storage  
+✅ Cloud-ready deployment support  
+
+---
+
+## 🧠 System Architecture
+
+Frontend (React + Leaflet)  
+⬇ API Requests  
+Backend (FastAPI + YOLO)  
+⬇ Data Storage  
+MongoDB Database  
+
+---
+
+## 📱 Mobile Features
+
+- Rear camera auto-detection  
+- Live bounding boxes on detected potholes  
+- Real-time detection status indicator  
+- Drive timer  
+- Total pothole count  
+- Interactive map after drive  
+- One-click CSV report download  
+
+---
+
+## 🗂️ Project Structure
+
 pothole_detection/
 │
-├── scripts/
-│   ├── api_server.py          # Flask API server
-│   ├── detect_image.py        # Test image detection
-│   ├── detect_live.py         # Webcam detection (desktop)
-│   ├── test_inference.py      # Quick model test
-│   ├── get_location.py        # GPS utility
-│   └── train.py               # YOLO training script
+├── backend/
+│ ├── web_app.py
+│ ├── requirements.txt
+│ ├── build/ # React Production Build
 │
-├── pothole_model_mobile/
-│   ├── best.onnx              # ONNX model for Android
-│   ├── classes.txt            # Model labels
-│   └── README_for_android.txt # Android integration guide
+├── frontend/
+│ ├── src/
+│ │ ├── MapView.js
+│ │ ├── App.js
+│ ├── package.json
 │
-├── test_sampless/             # Sample images
-├── .gitignore
-├── requirements.txt           # API dependencies
-├── verify_env.py              # Environment test
-└── yolov8_pothole.yaml        # Dataset configuration
-```
+├── models/
+│ └── best.pt # Trained YOLO Model
+│
+├── runs/ # YOLO Output (ignored in git)
+├── .github/ # GitHub workflows
+├── README.md
+
 
 ---
 
-## ⚙️ Installation
+## 🛠️ Technology Stack
 
-### 1️⃣ Create & activate virtual environment
+| Layer | Technology |
+|------|------------|
+| Frontend | React.js, Leaflet |
+| Backend | FastAPI |
+| AI Model | YOLO (Ultralytics) |
+| Database | MongoDB |
+| Hosting | GitHub, GitLab, Ngrok |
+| Languages | Python, JavaScript |
 
+---
+
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone Repository
 ```bash
+git clone https://github.com/sakshipatil22022004/Updated_pothole_detection.git
+cd pothole_detection
+
+
+2️⃣ Backend Setup
+cd backend
 python -m venv .venv
-.\.venv\Scripts\activate
-```
-
-### 2️⃣ Install dependencies
-
-```bash
+.venv\Scripts\activate
 pip install -r requirements.txt
-```
+
+Start MongoDB:
+mongod
+
+Start Backend:
+uvicorn web_app:app --reload --host 0.0.0.0 --port 8000
+
+3️⃣ Frontend Setup
+cd frontend
+npm install
+npm run build
+
+
+React build is served automatically through FastAPI.
+
+📡 API Endpoints
+Endpoint	Method	Description
+/start-session	POST	Start new drive
+/live-frame	POST	Send live frame for detection
+/end-session	POST	End the drive
+/sessions/{id}/summary	GET	Fetch path, potholes and report data
+🗺️ Map & Report Features
+
+✔️ Blue polyline shows full driven path
+✔️ Green markers show pothole locations
+✔️ Marker popup shows GPS + confidence
+✔️ CSV report includes:
+
+Type (Pothole / Path)
+
+Latitude
+
+Longitude
+
+Confidence
+
+Timestamp
+
+📊 CSV Report Format
+Type,Latitude,Longitude,Confidence,Date-Time
+Pothole,18.56554,73.80734,0.87,2025-12-09 15:32:21
+Path,18.56554,73.80734,,2025-12-09 15:32:19
+
+📱 Mobile Deployment (Ngrok)
+ngrok http 8000
+
+
+Open generated HTTPS URL on your mobile browser to use the rear camera and GPS.
+
+🧪 Database Reset (For Testing)
+use pothole_db
+db.potholes.deleteMany({})
+db.path_points.deleteMany({})
+db.sessions.deleteMany({})
+
+🔒 Important .gitignore Entries
+runs/
+models/
+*.npy
+node_modules/
+
+🧠 AI Model Information
+
+Model: YOLOv8 Custom Trained
+
+File: best.pt
+
+Input: Live video frame
+
+Output: Bounding boxes with confidence scores
+
+🧑‍💻 Developed By
+
+Sakshi Patil
+Final Year Information Technology Engineer
+India 🇮🇳
+
+✅ Deployment Ready
+
+This project is fully ready for:
+
+✅ Cloud Hosting
+
+✅ Live Mobile Testing
+
+✅ NGO & Government Demonstrations
+
+✅ College Final Year Project Evaluation
+
+✅ Smart City & Road Safety Applications
+
+📌 License
+
+This project is developed for academic, research, and demonstration purposes only.
+
+⭐ If you like this project, please star the repository and share!
+
 
 ---
 
-## ▶️ Run the API Server
-
+✅ You can now safely:
 ```bash
-python scripts/api_server.py
-```
-
-The server starts at:
-
-```
-http://127.0.0.1:5000
-```
-
-### Endpoints
-
-| Endpoint  | Method | Description                            |
-| --------- | ------ | -------------------------------------- |
-| `/`       | GET    | Web UI for uploading image             |
-| `/detect` | POST   | Accepts image → returns detected image |
-
----
-
-## 📱 Mobile App Integration
-
-Your Android/iOS app can:
-
-1. Capture an image from live camera
-2. Send it to `/detect` as multipart form‑data
-3. Receive processed image with bounding boxes
-4. Display or store GPS location (optional)
-
-For ONNX‑based on‑device inference, refer to:
-
-```
-pothole_model_mobile/README_for_android.txt
-```
-
----
-
-## 📦 What You Should Provide to Mobile Developer
-
-* `pothole_model_mobile/best.onnx`
-* `pothole_model_mobile/classes.txt`
-* API URL (if using server inference)
-* Example request code (included in Android README)
-
----
-
-## 🧠 Model Training
-
-Model is trained using YOLOv8 with custom pothole dataset. Training script:
-
-```
-scripts/train.py
-```
-
-Dataset configuration file:
-
-```
-yolov8_pothole.yaml
-```
-
----
-
-## 👩‍💻 Author
-
-**Sakshi Patil**
-Pothole Detection System · YOLOv8 · API Deployment
-
-For any issue, create a GitHub Issue in the repository.
+git add README.md
+git commit -m "Updated complete project documentation"
+git push origin main
+git push gitlab main
